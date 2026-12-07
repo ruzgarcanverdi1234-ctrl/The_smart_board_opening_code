@@ -1,0 +1,5 @@
+# Derleme artıkları (nihai çıktı usb-kopyala/ altındadır)
+loader/*.o
+loader/*.so
+loader/BOOTX64.EFI
+build/
