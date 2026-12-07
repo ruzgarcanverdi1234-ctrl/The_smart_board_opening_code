@@ -1,0 +1,31 @@
+TAHTA USB — 3 ADIMDA
+====================
+
+GEREKEN USB: 1 GB'tan buyuk herhangi bir USB bellek yeter.
+(Icerik yalnizca birkac MB; en ideali 4-8 GB. 32 GB'a gerek yok.)
+
+1. ADIM - INDIR
+   GitHub sayfasinda yesil "Code" butonuna bas -> "Download ZIP".
+   Inen ZIP dosyasini bir klasore ac.
+
+2. ADIM - USB'yi HAZIRLA
+   USB'yi bilgisayara tak.
+   ZIP icindeki "scripts" klasorune gir.
+   "usb-hazirla-windows.bat" dosyasina SAG TIKLA ->
+   "Yonetici olarak calistir" de.
+   Ekranda disk listesi cikar: USB'nin numarasini yaz (orn: 1),
+   onay icin ayni numarayi tekrar yaz.
+   "HAZIR!" yazisini gorunce bitmistir.
+
+3. ADIM - TAHTAYA TAK
+   USB'yi tahtanin USB portuna tak.
+   Guc tusuna basili tutarak tahtayi ac.
+   HICBIR TUSA BASMA. Windows kendiliginden acilir.
+
+SORUN OLURSA (sirayla dene):
+- USB acilmazsa: tahta acilirken F7 veya F12'ye bas,
+  listeden "UEFI: USB" satirini sec.
+- Yine olmazsa: BIOS'a gir (F2 veya Del) ->
+  "Secure Boot" ayarini "Disabled" yap -> kaydet.
+
+Ayrinti: README.md

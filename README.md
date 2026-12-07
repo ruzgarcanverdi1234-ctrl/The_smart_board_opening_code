@@ -17,9 +17,13 @@ başlatmasını sağlar. Bekleme yok, seçim yok, tuş yok: `set timeout=0`.
 
 ## Hızlı başlangıç (Windows 10/11 bilgisayar)
 
+**USB ne kadar olmalı?** İçerik yalnızca birkaç MB olduğu için **1 GB'tan
+büyük herhangi bir USB yeterlidir** (en ideali 4-8 GB). 32 GB'a gerek yok;
+büyük USB kullanırsanız script otomatik 32 GB'lık bölüm oluşturur (Windows'un
+FAT32 sınırı yüzünden).
+
 1. Bu depoyu indirin (yeşil `Code` → `Download ZIP`) veya `git clone` edin.
-2. **32 GB veya daha küçük** bir USB bellek takın (FAT32 sınırı; büyük disklerde
-   script otomatik olarak 32 GB'lık bölüm oluşturur).
+2. USB belleği takın.
 3. `scripts/usb-hazirla-windows.bat` dosyasına **sağ tık → Yönetici olarak
    çalıştır**.
 4. USB disk numarasını seçin, onaylayın. Script her şeyi kendisi yapar:
