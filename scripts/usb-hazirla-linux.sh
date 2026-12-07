@@ -115,17 +115,19 @@ EOF
 cp "$CFG" "$MNT/EFI/BOOT/grub.cfg"
 cp "$CFG" "$MNT/EFI/ubuntu/grub.cfg"
 
-cat > "$MNT/TAHTA-OKU.txt" <<'EOF'
-TAHTA-USB KILAVUZU
-==================
-Bu USB, EmkoTech tahta acilir acilmaz hicbir tusa basmadan
-dahili diskteki Windows'u (OPS) otomatik baslatir.
+cat > "$MNT/USB-GUIDE.txt" <<'EOF'
+TAHTA-USB GUIDE
+===============
+This USB makes the EmkoTech board start its internal Windows (the OPS)
+automatically the moment it powers on - without pressing any key.
 
-KULLANIM: USB'yi tak -> guc tusuna basili tutarak ac -> HICBIR TUSA BASMA.
+HOW TO USE: plug in the USB -> hold the power button to turn on ->
+DO NOT PRESS ANY KEY. Windows starts by itself.
 
-Eger USB kendiliginden baslatmazsa: Boot Menu (F7/F11/F12/ESC) ile
-'UEFI: <USB adi>' satirini secin. Secure Boot kapaliysa her sey daha
-kolay calisir (BIOS -> Secure Boot -> Disabled).
+If the USB does not start by itself: press the Boot Menu key
+(F7/F11/F12/ESC) while powering on and select the 'UEFI: <USB name>'
+entry. Disabling Secure Boot (BIOS -> Secure Boot -> Disabled) makes
+everything work more reliably.
 EOF
 
 sync

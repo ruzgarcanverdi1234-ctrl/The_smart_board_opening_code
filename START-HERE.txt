@@ -1,0 +1,31 @@
+TAHTA USB — IN 3 STEPS
+======================
+
+USB REQUIRED: any USB stick larger than 1 GB is enough.
+(The content is only a few MB; 4-8 GB is ideal. No need for 32 GB.)
+
+STEP 1 - DOWNLOAD
+   On the GitHub page, press the green "Code" button -> "Download ZIP".
+   Extract the ZIP file into a folder.
+
+STEP 2 - PREPARE THE USB
+   Plug the USB stick into the computer.
+   Open the "scripts" folder inside the extracted files.
+   RIGHT-CLICK the file "usb-hazirla-windows.bat" ->
+   choose "Run as administrator".
+   A list of disks appears: type the number of your USB (e.g. 1),
+   then type the same number again to confirm.
+   When you see "READY!" it is done.
+
+STEP 3 - PLUG INTO THE BOARD
+   Plug the USB into the board's USB port.
+   Turn the board on while holding the power button.
+   DO NOT PRESS ANY KEY. Windows starts by itself.
+
+IF SOMETHING GOES WRONG (try in this order):
+- If the USB does not start: press F7 or F12 while the board powers on,
+  and select the "UEFI: USB" entry from the list.
+- If that does not help either: enter the BIOS (F2 or Del) ->
+  set "Secure Boot" to "Disabled" -> save.
+
+For details: README.md
