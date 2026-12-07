@@ -1,131 +1,134 @@
 # Starter
 
-**Sorun:** EmkoTech akıllı tahtada (Windows 10 / OPS) ön tuş takımı kilitlenmiş,
-tahta açılır açılmaz kapanıyor; teknik servis gelene kadar eldeki USB ile
-güç tuşuna basılı tutarak açmak ve **az bir süre içinde** işlem yapmak mümkün.
-Öğrenciler tuşları kilitlediği için menüden seçim yapmak da imkânsız.
+*Hands-free Windows boot stick for the EmkoTech smart board*
 
-**Çözüm:** Bu depo, bilgisayarınıza hazırlayacağınız bir USB'nin **tahta açılır
-açılmaz tek tuşa basmadan** dahili diskteki Windows'u (OPS'yi) otomatik
-başlatmasını sağlar. Bekleme yok, seçim yok, tuş yok: `set timeout=0`.
+**Problem:** On the EmkoTech smart board (Windows 10 / OPS module) the front
+key panel is locked, and the board shuts down right after powering on; until
+the technical service arrives, the only way to start it is holding the power
+button with a helper USB, and there is only a **short window** to act. Since
+the students locked the buttons, choosing anything from a menu is impossible.
 
-> USB yalnızca **açılışı (boot)** düzeltir. Tahtanın "açılır açılmaz kapanması"
-> bir donanım/güç sorunuysa bunu çözmez; mevcut "güç USB"si + güç tuşuna basılı
-> tutma yönteminizi aynen kullanmaya devam edin, bu USB'yi takılı bırakın.
+**Solution:** This repo helps you prepare a USB stick that makes the board
+boot straight into its internal Windows (the OPS) **the moment it powers on,
+without pressing a single key**. No waiting, no menu, no buttons:
+`set timeout=0`.
+
+> The USB only fixes the **boot sequence**. If the board "powers on and
+> immediately shuts off" that is a hardware/power issue and this will not fix
+> it — keep using your existing "power USB" + hold-the-power-button trick;
+> just leave this USB plugged in as well.
 
 ---
 
-## Hızlı başlangıç (Windows 10/11 bilgisayar)
+## Quick start (any Windows 10/11 computer)
 
-**USB ne kadar olmalı?** İçerik yalnızca birkaç MB olduğu için **1 GB'tan
-büyük herhangi bir USB yeterlidir** (en ideali 4-8 GB). 32 GB'a gerek yok;
-büyük USB kullanırsanız script otomatik 32 GB'lık bölüm oluşturur (Windows'un
-FAT32 sınırı yüzünden).
+**How big does the USB need to be?** The content is only a few MB, so **any
+USB stick larger than 1 GB is enough** (4–8 GB is ideal). There is no need
+for 32 GB; if you use a larger stick, the script automatically creates a
+32 GB partition (because of the Windows FAT32 limit).
 
-1. Bu depoyu indirin (yeşil `Code` → `Download ZIP`) veya `git clone` edin.
-2. USB belleği takın.
-3. `scripts/usb-hazirla-windows.bat` dosyasına **sağ tık → Yönetici olarak
-   çalıştır**.
-4. USB disk numarasını seçin, onaylayın. Script her şeyi kendisi yapar:
-   biçimlendirme → imzalı GRUB kurulumu (internet varsa) → otomatik
-   başlatma yapılandırması.
-5. USB'yi tahtaya takın, güç tuşuna basılı tutarak açın, **hiçbir tuşa
-   basmayın**. Windows açılır.
+1. Download this repo (green `Code` → `Download ZIP`) or `git clone` it.
+2. Plug in the USB stick.
+3. Right-click `scripts/usb-hazirla-windows.bat` → **Run as administrator**.
+4. Pick the USB disk number and confirm. The script does everything:
+   format → install signed GRUB (if there is internet) → auto-boot setup.
+5. Plug the USB into the board, power on while holding the power button,
+   and **do not press any key**. Windows starts by itself.
 
-İnternet yoksa veya GRUB indirme başarısız olursa script kendiliğinden
-**BCD yöntemi**'ne düşer (hiçbir şey indirmez, tamamen Microsoft dosyalarıyla
-çalışır). Zorlamak için:
+If there is no internet (or the GRUB download fails), the script
+automatically falls back to the **BCD method** (downloads nothing, uses only
+Microsoft files). To force it:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\usb-hazirla-windows.ps1 -Yontem BCD
 ```
 
-## Yöntemler
+## Methods
 
-| Yöntem | Nerede çalışır | İnternet | Secure Boot | Not |
+| Method | Where it runs | Internet | Secure Boot | Notes |
 |---|---|---|---|---|
-| **Script (Otomatik)** `usb-hazirla-windows.bat` | Windows 10/11 PC | Var ise GRUB, yoksa BCD | Açık kapalı fark etmez | **Önerilen** |
-| **Script (Linux)** `scripts/usb-hazirla-linux.sh` | Herhangi bir Linux | Hayır (paketler kuruluysa) | GRUB imzalı değilse kapatın | UEFI + BIOS ikisi birden |
-| **Kopyala-Hazır** `usb-kopyala/` | Her yerde | Hayır | **Secure Boot kapalı olmalı** | Sadece klasörü kopyala |
-| `-Yontem BCD` | Windows 10/11 PC | Hayır | Açık kapalı fark etmez | Microsoft bootmgfw + `locate` BCD |
+| **Script (Automatic)** `usb-hazirla-windows.bat` | Windows 10/11 PC | GRUB if available, else BCD | Works with it on or off | **Recommended** |
+| **Script (Linux)** `scripts/usb-hazirla-linux.sh` | Any Linux machine | No (if packages installed) | Turn it off if GRUB is unsigned | Covers UEFI + BIOS at once |
+| **Copy-Ready** `usb-kopyala/` | Anywhere | No | **Secure Boot must be off** | Just copy the folder |
+| `-Yontem BCD` | Windows 10/11 PC | No | Works with it on or off | Microsoft bootmgfw + `locate` BCD |
 
-### Yöntem mantığı (özet)
+### How each method works (summary)
 
-* **GRUB:** USB'deki (imzalı) GRUB açılır; `timeout=0` ile hiç beklemeden
-  dahili diskteki `\EFI\Microsoft\Boot\bootmgfw.efi` dosyasını bulup
-  **zincirleyerek** (chainload) başlatır. Windows kendi BCD'sini okur, normal
-  açılır. USB'de Windows dosyası taşınmaz; tahtanın kendi kurulumu açılır.
-* **BCD (`locate`):** USB'ye Microsoft'un `bootmgfw.efi`'si kopyalanır ve içine
-  `device locate=custom:12000002` / `osdevice locate=custom:22000002` ayarlı
-  bir BCD yazılır. Bu, Windows 7'den beri var olan "cihazı tara" özelliğidir;
-  açılışta tüm diskleri tarayıp `\Windows\system32\winload.efi` dosyasını
-  (yani tahtanın kendi Windows'unu) bulur. Okullarda "evrensel Windows imajı"
-  yapımında da kullanılan, kanıtlanmış bir yöntemdir.
-* **Kopyala-Hazır:** `usb-kopyala/EFI/BOOT/BOOTX64.EFI`, bizim yazdığımız
-  küçük bir UEFI uygulamasıdır (`loader/chainload.c`): açılışta dahili diski
-  bulup Windows Boot Manager'ı başlatır. **İmzasızdır**; Secure Boot kapalı
-  olmalıdır.
+* **GRUB:** The (signed) GRUB on the USB boots and, with `timeout=0`, immediately
+  finds and **chainloads** the internal disk's
+  `\EFI\Microsoft\Boot\bootmgfw.efi`. Windows reads its own BCD and starts
+  normally. No Windows files are carried on the USB — the board's own
+  installation is what boots.
+* **BCD (`locate`):** The Microsoft `bootmgfw.efi` is copied onto the USB along
+  with a BCD configured with `device locate=custom:12000002` and
+  `osdevice locate=custom:22000002`. This is the "locate the device"
+  feature that has existed since Windows 7: at boot it scans all disks until
+  it finds `\Windows\system32\winload.efi` — i.e. the board's own Windows.
+  It is the proven technique used for "universal Windows images" in schools.
+* **Copy-Ready:** `usb-kopyala/EFI/BOOT/BOOTX64.EFI` is a small UEFI
+  application we wrote (`loader/chainload.c`): at boot it finds the internal
+  disk and starts the Windows Boot Manager. It is **unsigned**, so **Secure
+  Boot must be disabled**.
 
-## Tahtada kullanım
+## Using it on the board
 
-1. USB'yi tahtanın USB portuna takın.
-2. Güç tuşuna **basılı tutarak** tahtayı açın (elinizdeki mevcut açma
-   yöntemiyle).
-3. **Hiçbir tuşa basmayın** — USB kendiliğinden Windows'u başlatır.
-4. Windows açılınca USB'yi istediğiniz zaman çıkarabilirsiniz.
+1. Plug the USB into the board's USB port.
+2. Power on the board by **holding the power button** (as usual).
+3. **Do not press any key** — the USB starts Windows by itself.
+4. Once Windows is up you can remove the USB whenever you like.
 
-**Pratik notlar**
+**Practical notes**
 
-* Tahtada tek USB portu varsa ve mevcut "güç USB"niz takılı kalmak
-  zorundaysa: önce onunla tahtayı açın, açılır açılmaz bu USB'yi takın
-  ya da iki port varsa ikisini birden takın.
-* USB kendiliğinden başlamazsa: açılışta **Boot Menu** tuşu (genelde
-  F7 / F11 / F12 / ESC; emkotech'te F7 veya ESC) ile `UEFI: <USB adı>`
-  satırını seçin.
-* BIOS'a girin (F2 veya Del) ve şunları yapın:
-  * `Secure Boot` → **Disabled** (özellikle Kopyala-Hazır yöntem için şart;
-    imzalı GRUB yöntemi açıkken de çalışır)
-  * `Boot Order` / `Boot Priority` içinde USB/Removable **ilk sırada** olsun
-  * Boot Mode **UEFI** ise en sağlıklısı budur.
+* If the board has only one USB port and your existing "power USB" must stay
+  plugged in: power on with it first, then swap in this USB the moment it
+  comes on — or plug both in if there are two ports.
+* If the USB does not start by itself: press the **Boot Menu** key during
+  startup (usually F7 / F11 / F12 / ESC; on emkotech often F7 or ESC) and
+  select the `UEFI: <USB name>` entry.
+* Enter the BIOS (F2 or Del) and check:
+  * `Secure Boot` → **Disabled** (required for the Copy-Ready method;
+    the signed GRUB method works even with it on)
+  * `Boot Order` / `Boot Priority`: USB/Removable **first**
+  * Boot Mode **UEFI** is the healthiest option.
 
-## Teknik detaylar
-
-```
-usb-hazirla-windows.ps1   Windows scripti: FAT32 + GRUB (imzalı, Ubuntu paketleri)
-                          veya bootmgfw.efi + locate-BCD kurulumu
-usb-hazirla-linux.sh      Linux scripti: grub-install (UEFI + BIOS hibrit USB)
-grub/grub.cfg             GRUB yapılandırması (timeout=0, zincirleme)
-loader/chainload.c        Minimal UEFI zincirleyici kaynak kodu
-loader/Makefile           Onu derlemek için (Linux + gnu-efi)
-usb-kopyala/              Kopyala-hazır USB içeriği (BOOTX64.EFI + kılavuz)
-```
-
-Zincirleme sırası (GRUB yöntemi):
+## Technical details
 
 ```
-Tahta aç → firmware USB'den başlatır (EFI/BOOT/BOOTX64.EFI = shim)
-→ shim imzalı grubx64.efi'yi başlatır → grub.cfg (timeout=0)
-→ dahili diskteki bootmgfw.efi'yi bulur → Windows Boot Manager
-→ tahtanın kendi BCD'si → winload.efi → Windows 10 (OPS)
+usb-hazirla-windows.ps1   Windows script: FAT32 + GRUB (signed, Ubuntu packages)
+                          or bootmgfw.efi + locate-BCD setup
+usb-hazirla-linux.sh      Linux script: grub-install (hybrid UEFI + BIOS USB)
+grub/grub.cfg             GRUB configuration (timeout=0, chainload)
+loader/chainload.c        Minimal UEFI chainloader source code
+loader/Makefile           How to build it (Linux + gnu-efi)
+usb-kopyala/              Copy-ready USB contents (BOOTX64.EFI + guide)
 ```
 
-## Sorun giderme
+Boot chain (GRUB method):
 
-| Belirti | Olası neden | Yapılacak |
+```
+Board powers on → firmware boots the USB (EFI/BOOT/BOOTX64.EFI = shim)
+→ shim starts the signed grubx64.efi → grub.cfg (timeout=0)
+→ finds the internal disk's bootmgfw.efi → Windows Boot Manager
+→ the board's own BCD → winload.efi → Windows 10 (OPS)
+```
+
+## Troubleshooting
+
+| Symptom | Likely cause | What to do |
 |---|---|---|
-| USB hiç başlamıyor | Boot sırası / Secure Boot | BIOS'tan USB'yi öne alın; Secure Boot'u kapatın |
-| GRUB açılıyor, "Windows bulunamadı" | Dahili diskte bootmgfw yok (çok nadir) | Tahta Legacy BIOS'tur: scripti `-Legacy` ile çalıştırın veya `usb-hazirla-linux.sh` kullanın |
-| "A security policy was encountered" / imza hatası | Secure Boot açık + imzasız başlatıcı | Secure Boot'u kapatın **veya** `-Yontem Grub` ile imzalı GRUB kurun |
-| Windows açılıyor ama hemen kapanıyor | Donanım/güç sorunu (servislik) | Bu USB boot içindir; mevcut güç USB'si yöntemini kullanın |
-| Script "FAT32 biçimlenemedi" diyor | USB çok büyük | Daha küçük USB kullanın ya da scriptin 32 GB bölüm oluşturmasına izin verin |
-| Script bcdedit "locate" reddediyor | Eski Windows | `-Yontem Grub` deneyin veya Linux scriptini kullanın |
-| Yanlış disk silindi korkusu | — | Script disk numarasını **yeniden yazmanızı** ister; dikkatli okuyun |
+| USB never boots | Boot order / Secure Boot | Move USB up in BIOS boot order; disable Secure Boot |
+| GRUB starts, "Windows not found" | No bootmgfw on the internal disk (very rare) | The board is Legacy BIOS: rerun the script with `-Legacy`, or use `usb-hazirla-linux.sh` |
+| "A security policy was encountered" / signature error | Secure Boot on + unsigned bootloader | Disable Secure Boot **or** install signed GRUB with `-Yontem Grub` |
+| Windows starts but shuts down immediately | Hardware/power fault (needs service) | This USB is for booting only; keep using the power-USB method |
+| Script says "FAT32 format failed" | USB is too large | Use a smaller USB or let the script create its 32 GB partition |
+| Script's bcdedit rejects "locate" | Old Windows | Try `-Yontem Grub` or the Linux script |
+| Fear of wiping the wrong disk | — | The script makes you **retype the disk number**; read carefully |
 
-## Güvenlik ve sorumluluk
+## Security and liability
 
-* Script **seçtiğiniz USB diskindeki tüm verileri siler.** Onay mekanizması
-  bilinçli olarak sıkıdır.
-* Kullandığımız tüm önyükleme dosyaları (shim, GRUB, bootmgfw.efi) resmi
-  dağıtım paketlerinden veya sizin Windows kurulumunuzdan gelir; arka kapı /
-  değiştirilmiş binary yoktur. `loader/` kaynağı denetlenebilir.
-* Depo MIT lisanslıdır (bkz. `LICENSE`).
+* The script **erases all data on the USB disk you select.** The confirmation
+  step is deliberately strict.
+* Every bootloader file we use (shim, GRUB, bootmgfw.efi) comes from official
+  distribution packages or from your own Windows installation; there are no
+  backdoors or modified binaries. The `loader/` source is auditable.
+* The repo is MIT licensed (see `LICENSE`).
