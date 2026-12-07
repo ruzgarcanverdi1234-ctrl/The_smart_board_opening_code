@@ -1,0 +1,33 @@
+TAHTA-BOOT USB — HIZLI KULLANIM
+================================
+
+Bu USB, EmkoTech akıllı tahta açılır açılmaz hiç tuşa basmadan
+dahili diskteki Windows'u (OPS bilgisayarı) otomatik başlatır.
+
+TAHTADA KULLANIM
+----------------
+1. USB'yi tahtanın USB portuna takın.
+2. Güç tuşuna basılı tutarak tahtayı açın (her zamanki gibi).
+3. Hiçbir tuşa BASMAYIN. USB kendiliğinden Windows'u başlatır.
+4. Windows masaüstü gelince USB'yi istediğiniz zaman çıkarabilirsiniz.
+
+SICAK NOTLAR
+------------
+* Tahta "açılır açılmaz kapanıyorsa" bu bir donanım/güç sorunudur; USB
+  yalnızca AÇILIŞ (boot) sırasını düzeltir. Teknik servis gelene kadar
+  elinizdeki mevcut "güç USB"si ile açma yöntemini aynen kullanın.
+* Tahtada tek USB portu varsa ve mevcut sihirli USB'niz takılı kalmak
+  zorundaysa: önce onunla açın, açılır açılmaz bu USB'yi takın
+  (ya da iki port varsa ikisini birden takın).
+* Bu USB FAT32 olmalıdır. Hazırlık scripti zaten FAT32 yapar.
+
+BOOTSU ALMAZSA (sırayla deneyin)
+--------------------------------
+1. USB'nin tam oturduğundan emin olun; başka bir port deneyin.
+2. Güç tuşuna basılı tutarken "Boot Menu" tuşunu deneyin
+   (genelde F7 / F11 / F12 / ESC; emkotech'te F7 veya ESC olabilir)
+   ve listeden "UEFI: <USB adı>" satırını seçin.
+3. BIOS'a girin (genelde F2 / DEL) ve şunları kontrol edin:
+   - "Secure Boot" = Disabled  (imzasız başlatıcılar için gerekebilir)
+   - "Boot Order" içinde USB/Removable ilk sırada olsun
+   - Boot Mode = UEFI (Legacy/CSM kapalı) ise en sağlıklısı budur.
