@@ -1,0 +1,35 @@
+TAHTA BOOT USB — QUICK GUIDE
+============================
+
+This USB makes the EmkoTech smart board start its internal Windows
+(the OPS computer) automatically the moment it powers on — without
+pressing any key.
+
+HOW TO USE
+----------
+1. Plug the USB into the board's USB port.
+2. Turn the board on while holding the power button (as usual).
+3. DO NOT PRESS ANY KEY. The USB starts Windows by itself.
+4. Once the Windows desktop appears you can remove the USB at any time.
+
+GOOD TO KNOW
+------------
+* If the board "powers on and immediately shuts down", that is a
+  hardware/power problem; this USB only fixes the BOOT sequence. Until
+  the service arrives, keep using your existing "power USB" trick to
+  turn the board on.
+* If the board has only one USB port and your existing helper USB must
+  stay plugged in: power on with it first, then swap in this USB as soon
+  as the board comes on (or plug both in if there are two ports).
+* The USB must be FAT32. The preparation script already formats it.
+
+IF IT DOES NOT BOOT (try in this order)
+---------------------------------------
+1. Make sure the USB is fully seated; try another port.
+2. While powering on, press the "Boot Menu" key
+   (usually F7 / F11 / F12 / ESC; on emkotech often F7 or ESC)
+   and select the "UEFI: <USB name>" entry.
+3. Enter the BIOS (usually F2 / DEL) and check:
+   - "Secure Boot" = Disabled  (may be required for unsigned bootloaders)
+   - "Boot Order" has USB/Removable listed first
+   - Boot Mode = UEFI (Legacy/CSM off) is the healthiest option.
