@@ -1,4 +1,4 @@
-# Tahta-Boot USB — EmkoTech akıllı tahta için "tuşsuz" Windows başlatıcı
+# Starter
 
 **Sorun:** EmkoTech akıllı tahtada (Windows 10 / OPS) ön tuş takımı kilitlenmiş,
 tahta açılır açılmaz kapanıyor; teknik servis gelene kadar eldeki USB ile
