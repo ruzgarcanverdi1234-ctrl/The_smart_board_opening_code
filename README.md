@@ -1,4 +1,6 @@
-# Tahta-Boot USB — Hands-free Windows boot stick for the EmkoTech smart board
+# Starter
+
+*Hands-free Windows boot stick for the EmkoTech smart board*
 
 **Problem:** On the EmkoTech smart board (Windows 10 / OPS module) the front
 key panel is locked, and the board shuts down right after powering on; until
